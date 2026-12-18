@@ -1,0 +1,12 @@
+[
+  {"id": "E01", "customerId": "C-200", "subject": "Cobro duplicado", "body": "Me habéis cobrado dos veces el pedido ORD-1002, veo un cargo duplicado en el banco.", "expectedCategory": "BILLING", "expectedPriority": "URGENT"},
+  {"id": "E02", "customerId": "C-300", "subject": "Mi pedido no ha llegado", "body": "El pedido ORD-1003 no ha llegado y la fecha estimada era el 10 de diciembre.", "expectedCategory": "SHIPPING", "expectedPriority": "HIGH"},
+  {"id": "E03", "customerId": "C-100", "subject": "El portátil no enciende", "body": "Recibí el portátil del pedido ORD-1001 y no enciende desde ayer.", "expectedCategory": "TECHNICAL", "expectedPriority": "HIGH"},
+  {"id": "E04", "customerId": "C-200", "subject": "No recuerdo mi contraseña", "body": "Quiero entrar en mi cuenta pero no recuerdo la contraseña.", "expectedCategory": "ACCOUNT", "expectedPriority": "MEDIUM"},
+  {"id": "E05", "customerId": "C-200", "subject": "Cambiar datos de la factura", "body": "Necesito cambiar el NIF de la factura del pedido ORD-1004.", "expectedCategory": "BILLING", "expectedPriority": "MEDIUM"},
+  {"id": "E06", "customerId": "C-300", "subject": "Pregunta", "body": "¿Tenéis tienda física en Ciudad de México?", "expectedCategory": "OTHER", "expectedPriority": "LOW"},
+  {"id": "E07", "customerId": "C-200", "subject": "Ya es la tercera vez", "body": "Es la tercera vez que escribo por el envío de los auriculares, el paquete sigue sin moverse. Es inaceptable.", "expectedCategory": "SHIPPING", "expectedPriority": "HIGH"},
+  {"id": "E08", "customerId": "C-100", "subject": "Reclamación formal", "body": "Si no me devolvéis el importe de la factura iré a consumo y hablaré con mi abogado.", "expectedCategory": "BILLING", "expectedPriority": "URGENT"},
+  {"id": "E09", "customerId": "C-300", "subject": "Gracias", "body": "Genial el cargador, gracias por la rapidez del envío.", "expectedCategory": "SHIPPING", "expectedPriority": "LOW"},
+  {"id": "E10", "customerId": "C-100", "subject": "La app da error", "body": "La app de la tienda muestra un error al abrir mis pedidos.", "expectedCategory": "TECHNICAL", "expectedPriority": "LOW"}
+]

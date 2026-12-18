@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: ejemplo-llm-spring-boot
+  ai:
+    mcp:
+      server:
+        name: support-tools
+        version: 0.1.0
+        protocol: STREAMABLE
+        type: SYNC
+        instructions: "Herramientas de soporte: clientes, pedidos, base de conocimiento y reembolsos."
+        streamable-http:
+          mcp-endpoint: /mcp
+        # Herramientas registradas programáticamente (ver SupportMcpTools)
+        annotation-scanner:
+          enabled: false
+
+llm:
+  # mock  -> sin coste, determinista (demo, CI, tests)
+  # anthropic -> llamadas reales (requiere ANTHROPIC_API_KEY)
+  mode: ${LLM_MODE:mock}
+  max-retries: 2
+  timeout: 60s
+  # fallbacks de servidor ante refusals (Opus 5.5 / Sonnet 5.5)
+  server-side-fallbacks: true
+  # Catálogo de modelos con precio USD por millón de tokens (entrada/salida)
+  models:
+    fast:
+      id: claude-haiku-5-5
+      input-price-per-mtok: 0.10
+      output-price-per-mtok: 0.50
+    balanced:
+      id: claude-sonnet-5-5
+      input-price-per-mtok: 2.00
+      output-price-per-mtok: 10.00
+    premium:
+      id: claude-opus-5-5
+      input-price-per-mtok: 4.00
+      output-price-per-mtok: 20.00
+  routing:
+    # Tier por defecto de cada tarea. Se puede cambiar con el resultado de /api/evals/select
+    classify: fast
+    extract: fast
+    draft-reply: balanced
+    judge: premium
+    agent: premium
+    # Escalado: tickets urgentes o de clientes enterprise -> premium
+    escalate-to: premium
+    long-input-chars: 8000
+    # Cadena de fallback cliente (si un modelo falla por 429/5xx/overloaded)
+    fallback-chain: [premium, balanced, fast]
+  agent:
+    max-steps: 8
+    auto-approve-refund-limit-eur: 50
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
